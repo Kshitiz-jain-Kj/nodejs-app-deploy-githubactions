@@ -7,19 +7,19 @@ on:
 
 jobs:
   deploy:
-    runs-on: debian-latest
+    runs-on: ubuntu-latest
 
     steps:
-      - name : Checkout Code
+      - name: Checkout Code
         uses: actions/checkout@v4
-      
+
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.SSH_HOST }}
           username: kshitizjain2020
           key: ${{ secrets.SSH_KEY }}
-          script: 
+          script: |
             cd /home/kshitizjain2020/nodejs-app-deploy-githubactions
             git pull
             docker compose up -d --build
